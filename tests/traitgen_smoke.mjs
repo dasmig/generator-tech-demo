@@ -361,6 +361,40 @@ try {
   assert.ok(await evaluate("byId('cp-output').textContent.includes('Fictional company in FR') && byId('cp-output').textContent.includes('Registration numbers') && byId('cp-form').options.length > 2"));
   assert.ok(await evaluate("byId('companygen-card').textContent.includes('may belong to a real company')"));
 
+  // pet-generator: the lists are the library's, forced fields are honoured, safe gives the test chip code, a seed
+  // replays, a household may keep none, and the card renders a pet, a household and the evidence.
+  const animal = (method, args) => evaluate(`JSON.parse(peMod.${method}(...${JSON.stringify(args)}))`);
+  const petCountries = await evaluate('JSON.parse(peMod.supportedCountries())');
+  assert.ok(petCountries.includes('DE') && petCountries.length >= 190, 'The pet module lists its countries');
+  assert.ok((await evaluate("JSON.parse(peMod.breeds('dog'))")).some(breed => breed.key === 'labrador_retriever'), "The dog breeds are the library's");
+  assert.ok((await evaluate("JSON.parse(peMod.kinds('small_mammal'))")).includes('rabbit'), "The kinds are the library's");
+  const rex = ['DE', 'dog', '', '', 'female', '4', 'rural', 'fr', true, '2025-07-01', '2a'];
+  const dog = await animal('generatePetSeeded', rex);
+  assert.equal(dog.pet.country_code, 'DE');
+  assert.deepEqual([dog.pet.species, dog.pet.sex, dog.pet.age, dog.pet.area], ['dog', 'female', 4, 'rural']);
+  assert.ok(!dog.pet.chip || (dog.pet.chip.prefix === 999 && dog.pet.chip.reserved), 'Safe: the test chip code');
+  assert.ok(['measured', 'curated', 'modelled'].includes(dog.evidence.ownership));
+  assert.equal(JSON.stringify(await animal('generatePetSeeded', rex)), JSON.stringify(dog), 'A seed replays');
+  const bunny = await animal('generatePetSeeded', ['GB', '', 'rabbit', '', '', '', '', '', false, '2025-07-01', '3']);
+  assert.deepEqual([bunny.pet.species, bunny.pet.kind], ['small_mammal', 'rabbit'], 'A kind sets the species');
+  const lab = await animal('generatePetSeeded', ['US', '', '', 'labrador_retriever', '', '', '', '', false, '2025-07-01', '3']);
+  assert.equal(lab.pet.breed_key, 'labrador_retriever', 'A breed sets the species');
+  const homes = [];
+  for (const seed of ['1', '2', '3', '4', '5', '6', '7', '8'])
+    homes.push((await animal('generateHouseholdSeeded', ['US', 'city', 'flat_small', 'one_person', '1', '0', '30', true, '2025-07-01', seed])).household);
+  assert.ok(homes.every(home => home.country_code === 'US' && home.area === 'city' && Array.isArray(home.pets)));
+  assert.ok(homes.some(home => home.pets.length === 0), 'A household may keep no pet');
+  assert.ok((await animal('generatePet', ['XX', '', '', '', '', '', '', '', false, ''])).error, 'An unknown country reports an error');
+  assert.ok((await animal('generatePet', ['DE', 'cat', '', 'beagle', '', '', '', '', false, ''])).error, "A breed of another species reports an error");
+  assert.ok((await animal('generateHousehold', ['DE', '', '', '', '', '', '12', false, ''])).error, 'A reference person under 16 reports an error');
+  await evaluate("byId('pe-country').value = 'FR'; byId('pe-species').value = 'dog'; byId('pe-species').dispatchEvent(new Event('change')); byId('pe-date').value = '2025-07-01'; byId('pe-generate').click()");
+  await waitFor(() => evaluate("byId('pe-output').textContent.includes('Evidence for FR')"), 'pet tables');
+  assert.ok(await evaluate("byId('pe-output').textContent.includes('Fictional pet in FR') && byId('pe-kind').options.length > 10"));
+  await evaluate("byId('pe-mode').value = 'household'; byId('pe-mode').dispatchEvent(new Event('change')); byId('pe-generate').click()");
+  await waitFor(() => evaluate("byId('pe-output').textContent.includes('Fictional household in FR')"), 'household tables');
+  assert.ok(await evaluate("byId('pe-dwelling').closest('.field').style.display === '' && byId('pe-species').closest('.field').style.display === 'none'"));
+  assert.ok(await evaluate("byId('petgen-card').textContent.includes('may belong to a real animal')"));
+
   // vehicle-generator: the lists are the library's, seeds replay its known answers, VINs carry valid check digits,
   // regions are honoured and safe gives unheld WMIs.
   const vehicle = (method, args) => evaluate(`JSON.parse(vhMod.${method}(...${JSON.stringify(args)}))`);
@@ -759,7 +793,7 @@ try {
   assert.match(await evaluate('byId("og-output").textContent'), /only education input varies/);
   assert.equal(await evaluate('document.querySelectorAll("#eg-output tbody tr").length'), 10);
   assert.match(await evaluate('byId("eg-output").textContent'), /weighted_choice_component/);
-  const personaKeys = await evaluate(`Object.keys(JSON.parse(pgMod.generatePersona('BR', '', true, true)))`);
+  const personaKeys = await evaluate(`Object.keys(JSON.parse(pgMod.generatePersona('BR', '', true, true, true)))`);
   assert.deepEqual(await evaluate(`Array.from(byId('pg-country').options, option => option.value).filter(Boolean)`),
     await evaluate('JSON.parse(pgMod.supportedCountries())'), "The persona country list must be persona-generator's");
   assert.deepEqual(await evaluate('Object.keys(personaSources).sort()'), personaKeys.sort());

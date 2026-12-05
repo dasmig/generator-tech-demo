@@ -1,7 +1,8 @@
 // Persona Generator — persona-generator runs the pipeline (eight libraries
-// composed through entity-generator fields, in dependency order, and a home
-// from property-generator and relationship-generator); this module only turns
-// the page's inputs into a persona_request and returns its JSON.
+// composed through entity-generator fields, in dependency order, then a home
+// from property-generator and relationship-generator, an employer from
+// company-generator and pets from pet-generator); this module only turns the
+// page's inputs into a persona_request and returns its JSON.
 
 #include "cpp23_polyfill.hpp"
 #include <dasmig/personagen.hpp>
@@ -25,7 +26,7 @@ bool init()
 }
 
 dasmig::persona_request make_request(const std::string& country, const std::string& sex, bool home, bool employer,
-                                     std::chrono::year_month_day reference)
+                                     bool pets, std::chrono::year_month_day reference)
 {
     dasmig::persona_request request;
     if (!country.empty()) request.country = country;
@@ -39,25 +40,28 @@ dasmig::persona_request make_request(const std::string& country, const std::stri
     // The company the persona works for (company-generator), drawn by its staff in an
     // industry that employs the persona's job; null for a persona who is not employed.
     if (employer) request.employer = dasmig::company_request{};
+    // The household's pets (pet-generator), in the persona's country and city, fitting the
+    // home and household when those are drawn; an empty array when it keeps none.
+    if (pets) request.pets = dasmig::household_pets_request{};
     return request;
 }
 
-std::string generate_persona(const std::string& country, const std::string& sex, bool home, bool employer)
+std::string generate_persona(const std::string& country, const std::string& sex, bool home, bool employer, bool pets)
 {
     try
     {
-        return dasmig::psg::instance().get_persona(make_request(country, sex, home, employer, today())).to_json();
+        return dasmig::psg::instance().get_persona(make_request(country, sex, home, employer, pets, today())).to_json();
     }
     catch (const std::exception& error) { return demo_error(error.what()); }
 }
 
-std::string generate_seeded(const std::string& country, const std::string& sex, bool home, bool employer,
+std::string generate_seeded(const std::string& country, const std::string& sex, bool home, bool employer, bool pets,
                             const std::string& reference, const std::string& seed)
 {
     try
     {
         return dasmig::psg::instance()
-            .get_persona(make_request(country, sex, home, employer, parse_reference_date(reference)), parse_demo_seed(seed))
+            .get_persona(make_request(country, sex, home, employer, pets, parse_reference_date(reference)), parse_demo_seed(seed))
             .to_json();
     }
     catch (const std::exception& error) { return demo_error(error.what()); }
