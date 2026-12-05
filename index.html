@@ -1188,6 +1188,7 @@
     <li><a href="#fingen-card">finance</a></li>
     <li><a href="#propertygen-card">property</a></li>
     <li><a href="#companygen-card">company</a></li>
+    <li><a href="#petgen-card">pet</a></li>
     <li><a href="#nickgen-card">nickname</a></li>
     <li><a href="#phonegen-card">phone</a></li>
     <li><a href="#emailgen-card">email</a></li>
@@ -1316,6 +1317,13 @@
         <label for="pg-employer">Employer</label>
         <select id="pg-employer">
           <option value="yes">With an employer</option>
+          <option value="no">Without</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pg-pets">Pets</label>
+        <select id="pg-pets">
+          <option value="yes">With the household's pets</option>
           <option value="no">Without</option>
         </select>
       </div>
@@ -2291,6 +2299,136 @@
         <div class="status" id="cp-status" role="status" aria-live="polite">Loading WebAssembly…</div>
       </div>
 
+      <!-- ─── Pet Generator ─── -->
+      <div class="demo-card" id="petgen-card">
+        <h2>pet-generator</h2>
+        <p class="desc">
+          Generate a pet, or a household's pets, that fit a country: whether a household keeps a dog, a cat or another pet follows the country's surveys and moves with the area, the dwelling and the household; then each pet's species and kind, breed, size, sex, neutering, age, colour and name follow the country's registers and statistics, and a microchip comes at the country's rate and under its rules. The safe option gives every chip the test code 999, which no animal may carry; realistic chip numbers may belong to a real animal. Nothing is looked up, and a name can coincide with a real pet's.
+          <a class="repo-link" href="https://github.com/dasmig/pet-generator" target="_blank" rel="noopener">GitHub →</a>
+        </p>
+        <div class="controls">
+          <div class="field">
+            <label for="pe-mode">Draw</label>
+            <select id="pe-mode">
+              <option value="pet">One pet</option>
+              <option value="household">A household's pets</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pe-country">Country</label>
+            <select id="pe-country">
+              <option value="">Any</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pe-area">Area</label>
+            <select id="pe-area">
+              <option value="">Drawn</option>
+              <option value="city">City</option>
+              <option value="town">Town</option>
+              <option value="rural">Rural</option>
+            </select>
+          </div>
+          <div class="field" data-pe="pet">
+            <label for="pe-species">Species</label>
+            <select id="pe-species">
+              <option value="">Drawn</option>
+              <option value="dog">Dog</option>
+              <option value="cat">Cat</option>
+              <option value="bird">Bird</option>
+              <option value="small_mammal">Small mammal</option>
+              <option value="fish">Fish</option>
+              <option value="reptile">Reptile</option>
+            </select>
+          </div>
+          <div class="field" data-pe="pet">
+            <label for="pe-kind">Kind or breed</label>
+            <select id="pe-kind">
+              <option value="">Drawn</option>
+            </select>
+          </div>
+          <div class="field" data-pe="pet">
+            <label for="pe-sex">Sex</label>
+            <select id="pe-sex">
+              <option value="">Drawn</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </div>
+          <div class="field" data-pe="pet">
+            <label for="pe-age">Age (years)</label>
+            <input type="number" id="pe-age" min="0" max="80" placeholder="Drawn">
+          </div>
+          <div class="field" data-pe="pet">
+            <label for="pe-language">Names in</label>
+            <select id="pe-language">
+              <option value="">The country's language</option>
+              <option value="en">English</option>
+              <option value="de">German</option>
+              <option value="fr">French</option>
+              <option value="es">Spanish</option>
+              <option value="pt">Portuguese</option>
+              <option value="ru">Russian</option>
+              <option value="hi">Hindi</option>
+            </select>
+          </div>
+          <div class="field" data-pe="household" style="display:none">
+            <label for="pe-dwelling">Dwelling</label>
+            <select id="pe-dwelling">
+              <option value="">Not given</option>
+              <option value="detached">Detached house</option>
+              <option value="semi_detached">Semi-detached or terraced house</option>
+              <option value="flat_small">Flat in a small building</option>
+              <option value="flat_large">Flat in a large building</option>
+              <option value="informal">Informal dwelling</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field" data-pe="household" style="display:none">
+            <label for="pe-household">Household</label>
+            <select id="pe-household">
+              <option value="">Not given</option>
+              <option value="one_person">One person</option>
+              <option value="couple">Couple</option>
+              <option value="nuclear">Couple with children</option>
+              <option value="single_parent">Single parent</option>
+              <option value="with_parents">Adult living with parents</option>
+              <option value="multi_generation">Several generations</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field" data-pe="household" style="display:none">
+            <label for="pe-size">Persons</label>
+            <input type="number" id="pe-size" min="1" max="30" placeholder="Not given">
+          </div>
+          <div class="field" data-pe="household" style="display:none">
+            <label for="pe-children">Under 18</label>
+            <input type="number" id="pe-children" min="0" max="29" placeholder="Not given">
+          </div>
+          <div class="field" data-pe="household" style="display:none">
+            <label for="pe-anchor">Reference person's age</label>
+            <input type="number" id="pe-anchor" min="16" max="110" placeholder="Not given">
+          </div>
+          <div class="field">
+            <label for="pe-safe">Safe for tests</label>
+            <select id="pe-safe">
+              <option value="yes">Yes (test chip code 999)</option>
+              <option value="no">No (may belong to a real animal)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pe-date">Date</label>
+            <input type="date" id="pe-date" min="1900-01-01" max="2100-12-31">
+          </div>
+          <button class="btn" id="pe-generate" disabled>Generate</button>
+        </div>
+        <p class="note">The kinds offered are the species' own: a dog's or a cat's breeds, or a smaller group's kinds. A household's inputs move the odds as the surveys measure them: fewer dogs in flats, more pets with children. A forced combination no pet can have, such as a 40-year-old hamster, is reported as an error.</p>
+        <div id="pe-output">
+          <div class="output empty">Waiting for module to load…</div>
+        </div>
+        <div class="status" id="pe-status" role="status" aria-live="polite">Loading WebAssembly…</div>
+      </div>
+
       <!-- ─── Vehicle Generator ─── -->
       <div class="demo-card" id="vehiclegen-card">
         <h2>vehicle-generator</h2>
@@ -2762,6 +2900,7 @@
 <script src="fingen_demo.js"></script>
 <script src="propertygen_demo.js"></script>
 <script src="companygen_demo.js"></script>
+<script src="petgen_demo.js"></script>
 <script src="birthgen_demo.js"></script>
 <script src="biodatagen_demo.js"></script>
 <script src="interestgen_demo.js"></script>
@@ -3418,6 +3557,100 @@
     });
   });
 
+  // ─── Pet Generator ───
+  let peMod = null;
+  loadDemo('pe', () => createPetgenModule(), mod => mod.init(), mod => {
+    peMod = mod;
+    fillCountries('pe-country', mod);
+  }, 'ownership surveys, breed shares, life tables, names and chip rules loaded.');
+  byId('pe-date').value = byId('bg-reference').value;
+  // One pet or a household: each shows its own inputs.
+  byId('pe-mode').addEventListener('change', () => {
+    const mode = byId('pe-mode').value;
+    document.querySelectorAll('#petgen-card [data-pe]').forEach(field => {
+      field.style.display = field.dataset.pe === mode ? '' : 'none';
+    });
+  });
+  // A species offers its own kinds: dogs' and cats' breeds, or a smaller group's kinds.
+  byId('pe-species').addEventListener('change', () => {
+    const select = byId('pe-kind');
+    select.length = 1;
+    const species = byId('pe-species').value;
+    if (!peMod || !species) return;
+    if (species === 'dog' || species === 'cat') {
+      if (species === 'dog') {
+        select.add(new Option('Mixed breed', 'breed:mixed'));
+        select.add(new Option('A cross of two breeds', 'breed:cross'));
+      }
+      for (const breed of JSON.parse(peMod.breeds(species))) select.add(new Option(breed.name, 'breed:' + breed.key));
+    } else {
+      for (const kind of JSON.parse(peMod.kinds(species))) select.add(new Option(petWords(kind), 'kind:' + kind));
+    }
+  });
+
+  const PET_SPECIES = { dog: ['Dog', '🐕'], cat: ['Cat', '🐈'], bird: ['Bird', '🐦'], small_mammal: ['Small mammal', '🐇'],
+    fish: ['Fish', '🐟'], reptile: ['Reptile', '🦎'] };
+  const PET_EVIDENCE = { measured: 'Measured: the country’s own surveys and registers', curated: 'Curated: from a report or a standard',
+    modelled: 'Modelled: from the region’s pattern or a measured country' };
+  const PET_CHIP_KINDS = { country: 'country code', manufacturer: 'manufacturer code', shared: 'shared code', test: 'test code' };
+  const petWords = key => key.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+  // What the pet is: the breed (or the cross) for a dog or a cat, the kind for the others.
+  function petBreed(p) {
+    if (p.species !== 'dog' && p.species !== 'cat') return petWords(p.kind);
+    if (p.cross_name) return p.cross_name + ' (a cross)';
+    if (p.second_breed) return p.breed + ' cross';
+    return p.breed + (p.fci ? ' · FCI ' + p.fci : '');
+  }
+  function petChip(chip) {
+    if (!chip) return 'None';
+    return chip.code + ' · ' + (PET_CHIP_KINDS[chip.prefix_kind] || chip.prefix_kind) + ' ' + chip.prefix
+      + ' · implanted ' + chip.implanted + (chip.reserved ? ' · test code: no animal carries it' : '');
+  }
+  const petAge = p => p.age + (p.age === 1 ? ' year' : ' years');
+  const petSex = p => p.sex + (p.neutered ? ', neutered' : '');
+  function petEvidence(code, overall, ev) {
+    return comparisonTable('Evidence for ' + code + ' · ' + (PET_EVIDENCE[overall] || overall), ['Part', 'Evidence'],
+      [['Pets per household', ev.ownership], ['Animals by group', ev.population], ['Smaller groups', ev.species_mix],
+        ['Breeds', ev.breed], ['Age', ev.age], ['Neutering', ev.neuter], ['Colour', ev.colour], ['Names', ev.name],
+        ['Microchips', ev.chip]]);
+  }
+
+  byId('pe-generate').addEventListener('click', () => {
+    if (!peMod) return;
+    runDemo('pe', () => {
+      const country = byId('pe-country').value, area = byId('pe-area').value;
+      const safe = byId('pe-safe').value === 'yes', date = byId('pe-date').value;
+      if (byId('pe-mode').value === 'household') {
+        const data = parseResult(peMod.generateHousehold(country, area, byId('pe-dwelling').value, byId('pe-household').value,
+          byId('pe-size').value, byId('pe-children').value, byId('pe-anchor').value, safe, date));
+        const h = data.household;
+        let html = comparisonTable('Fictional household in ' + h.country_code + ' · ' + h.area,
+          ['Name', 'Species', 'Breed or kind', 'Sex', 'Age', 'Microchip'],
+          h.pets.length ? h.pets.map(p => [p.name, (PET_SPECIES[p.species] || [p.species])[0], petBreed(p), petSex(p), petAge(p), petChip(p.chip)])
+            : [['None', 'This household keeps no pet', '', '', '', '']]);
+        html += '<p class="note">Seed ' + esc(h.signature.seed) + '.</p>';
+        html += petEvidence(h.country_code, h.evidence, data.evidence);
+        byId('pe-output').innerHTML = html;
+        return h.pets.length ? 'Generated ' + h.pets.length + (h.pets.length === 1 ? ' pet' : ' pets') + ' in ' + h.country_code + '.'
+          : 'Generated a household in ' + h.country_code + ' that keeps no pet.';
+      }
+      const choice = byId('pe-kind').value;
+      const data = parseResult(peMod.generatePet(country, byId('pe-species').value,
+        choice.startsWith('kind:') ? choice.slice(5) : '', choice.startsWith('breed:') ? choice.slice(6) : '',
+        byId('pe-sex').value, byId('pe-age').value, area, byId('pe-language').value, safe, date));
+      const p = data.pet;
+      const [species, icon] = PET_SPECIES[p.species] || [p.species, ''];
+      let html = fieldTable(icon + ' Fictional pet in ' + p.country_code, [
+        ['Name', p.name], ['Species', species + (p.kind !== p.species ? ' · ' + petWords(p.kind) : '')],
+        ['Breed or kind', petBreed(p)], ['Size', p.size ? petWords(p.size) : '—'], ['Sex', petSex(p)],
+        ['Born', p.birth_date + ' · ' + petAge(p)], ['Colour', p.colour ? petWords(p.colour) : '—'],
+        ['Microchip', petChip(p.chip)], ['Area', p.area], ['Seed (hex)', p.signature.seed]]);
+      html += petEvidence(p.country_code, p.evidence, data.evidence);
+      byId('pe-output').innerHTML = html;
+      return 'Generated a ' + species.toLowerCase() + ' in ' + p.country_code + '.';
+    });
+  });
+
   // ─── Address data pack ───
   // address-generator's data is a pack: the shared tables are written into a module's /pack at
   // start, and a country's street file is fetched the first time that country is used. The
@@ -3722,6 +3955,7 @@
     'home': ['property-generator', '— (after the pipeline)', 'country + city population + a household from relationship-generator + household_income'],
     'household_income': ['occupation-generator', '— (after the pipeline)', 'The persona’s income + one occupation draw per other member aged 15+'],
     'employer': ['company-generator', '— (after the pipeline)', 'country + the persona’s occupation (ISCO group), a business drawn by its staff; null when not employed'],
+    'pets': ['pet-generator', '— (after the pipeline)', 'country + city population + the home’s dwelling and household (or the family’s) + the reference person’s age'],
     'signature': ['persona-generator', '—', 'Call seed + hash of the request and the libraries’ data']
   };
   loadDemo('pg', () => createPersonagenModule(), mod => mod.init(), mod => { pgMod = mod; }, 'all eight libraries loaded.');
@@ -3908,7 +4142,7 @@
   }
 
   function renderPersona() {
-    const d = parseResult(pgMod.generatePersona(byId('pg-country').value, byId('pg-sex').value, byId('pg-home').value === 'yes', byId('pg-employer').value === 'yes'));
+    const d = parseResult(pgMod.generatePersona(byId('pg-country').value, byId('pg-sex').value, byId('pg-home').value === 'yes', byId('pg-employer').value === 'yes', byId('pg-pets').value === 'yes'));
     if (personaMap) { personaMap.remove(); personaMap = null; }
     const { country, city, birth, biodata: body, personality, interest, occupation } = d;
 
@@ -4056,10 +4290,11 @@
     // Home: for a household of the persona's, costed by what everyone in it earns
     if (d.home) html += homeHtml(d.home, d.household_income, section, stat, statHtml);
     if (d.employer) html += employerHtml(d.employer, section, stat);
+    if (d.pets) html += petsHtml(d.pets, section, stat);
 
     html += '</div></div>';
     html += '<p class="note">Seed ' + esc(d.signature.seed) + ' · data ' + esc(d.signature.data)
-      + '. Physical values, interests and occupation use the persona’s country, age and sex' + (d.home ? '; the home fits a household drawn for the persona' : '') + (d.employer ? '; the employer is a business drawn by its staff, in an industry that employs the persona’s job' : '') + '. This is fictional composition, not an age-appropriate or medical profile.</p>';
+      + '. Physical values, interests and occupation use the persona’s country, age and sex' + (d.home ? '; the home fits a household drawn for the persona' : '') + (d.employer ? '; the employer is a business drawn by its staff, in an industry that employs the persona’s job' : '') + (d.pets ? '; the pets are the household’s, drawn for its country, city, home and members' : '') + '. This is fictional composition, not an age-appropriate or medical profile.</p>';
     html += '<details id="pg-provenance"><summary>Which library supplies each part?</summary>'
       + '<p class="note">persona-generator declares one entity-generator field per library, with its dependencies, and runs them in dependency order. Each field draws from its own stream split from the persona’s seed, so forcing a country or a sex does not shift the unrelated parts.</p>'
       + comparisonTable('Persona provenance', ['JSON key', 'Library', 'Pipeline field', 'Reads'],
@@ -4129,6 +4364,16 @@
     html += stat('Data', c.evidence);
     html += '</div>';
     return html;
+  }
+
+  // The household's pets, from pet-generator; possibly none.
+  function petsHtml(pets, section, stat) {
+    let html = section('Pets · pet-generator') + '<div class="persona-row">';
+    if (!pets.length) html += stat('Pets', 'None: the household keeps no pet');
+    for (const p of pets)
+      html += stat((PET_SPECIES[p.species] || ['', '🐾'])[1] + ' ' + p.name, [petBreed(p), petSex(p), petAge(p)].join(' · ')
+        + (p.chip ? ' · chip ' + p.chip.code : ''));
+    return html + '</div>';
   }
 
   function homeHtml(home, income, section, stat, statHtml) {
@@ -4382,7 +4627,7 @@
     byId('ev-status').textContent = 'Generating…';
     byId('ev-status').className = 'status';
     try {
-      const persona = parseResult(pgMod.generatePersonaSeeded(byId('ev-country').value, byId('ev-sex').value, false, false, date, seed));
+      const persona = parseResult(pgMod.generatePersonaSeeded(byId('ev-country').value, byId('ev-sex').value, false, false, false, date, seed));
       const code = persona.country.cca2;
       const words = persona.name.split(/\s+/).filter(Boolean);
       const birthYear = Number(date.slice(0, 4)) - persona.age;
@@ -4655,7 +4900,7 @@
   function tickOnce() {
     if (!pgMod) return false;
     try {
-      const p = JSON.parse(pgMod.generatePersona('', '', false, false));
+      const p = JSON.parse(pgMod.generatePersona('', '', false, false, false));
       if (p.error) return false;
       const job = p.occupation.job ? p.occupation.job.label : p.occupation.status.replace(/_/g, ' ');
       const line = flagEmoji(p.country.cca2) + ' ' + p.name + ' · ' + p.city.name + ' · ' + job;

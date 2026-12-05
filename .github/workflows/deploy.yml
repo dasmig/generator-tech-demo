@@ -101,7 +101,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: dasmig/persona-generator
-          ref: v4.4.0
+          ref: v4.5.0
           path: persona-generator
 
       - name: Checkout phone-generator
@@ -189,6 +189,13 @@ jobs:
           ref: v1.0.0
           path: company-generator
 
+      - name: Checkout pet-generator
+        uses: actions/checkout@v4
+        with:
+          repository: dasmig/pet-generator
+          ref: v1.0.1
+          path: pet-generator
+
       - name: Setup Emscripten
         uses: mymindstorm/setup-emsdk@v14
         with:
@@ -220,6 +227,7 @@ jobs:
           -DFINANCE_GEN_DIR=${{ github.workspace }}/finance-generator
           -DPROPERTY_GEN_DIR=${{ github.workspace }}/property-generator
           -DCOMPANY_GEN_DIR=${{ github.workspace }}/company-generator
+          -DPET_GEN_DIR=${{ github.workspace }}/pet-generator
 
       - name: Build
         run: cmake --build build
