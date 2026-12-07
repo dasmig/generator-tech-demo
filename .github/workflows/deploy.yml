@@ -196,6 +196,13 @@ jobs:
           ref: v1.0.1
           path: pet-generator
 
+      - name: Checkout esports-team-name-generator
+        uses: actions/checkout@v4
+        with:
+          repository: dasmig/esports-team-name-generator
+          ref: v1.0.0
+          path: esports-team-name-generator
+
       - name: Setup Emscripten
         uses: mymindstorm/setup-emsdk@v14
         with:
@@ -228,6 +235,7 @@ jobs:
           -DPROPERTY_GEN_DIR=${{ github.workspace }}/property-generator
           -DCOMPANY_GEN_DIR=${{ github.workspace }}/company-generator
           -DPET_GEN_DIR=${{ github.workspace }}/pet-generator
+          -DESPORTS_GEN_DIR=${{ github.workspace }}/esports-team-name-generator
 
       - name: Build
         run: cmake --build build
