@@ -1189,6 +1189,7 @@
     <li><a href="#propertygen-card">property</a></li>
     <li><a href="#companygen-card">company</a></li>
     <li><a href="#petgen-card">pet</a></li>
+    <li><a href="#esportsgen-card">esports team</a></li>
     <li><a href="#nickgen-card">nickname</a></li>
     <li><a href="#phonegen-card">phone</a></li>
     <li><a href="#emailgen-card">email</a></li>
@@ -2429,6 +2430,133 @@
         <div class="status" id="pe-status" role="status" aria-live="polite">Loading WebAssembly…</div>
       </div>
 
+      <!-- ─── Esports Team Name Generator ─── -->
+      <div class="demo-card" id="esportsgen-card">
+        <h2>esports-team-name-generator</h2>
+        <p class="desc">
+          Generate fictional esports teams that read like real Counter-Strike teams: a short name as a scoreboard shows it, the organisation's full name and a 2 to 5 character tag, in the shapes, casing and languages that Valve's regional standings show for each region and tier (more acronyms and brands at the top, jokes and friends' teams below). A league has no two names or tags alike, lists its teams by tier and can add academies. Every name and tag is checked against about 2,100 real team, sponsor and bookmaker names and 3,500 sports clubs, and redrawn on a match; a list is never complete, so a name can still be a team or a company nobody listed.
+          <a class="repo-link" href="https://github.com/dasmig/esports-team-name-generator" target="_blank" rel="noopener">GitHub →</a>
+        </p>
+        <div class="controls">
+          <div class="field">
+            <label for="et-mode">Draw</label>
+            <select id="et-mode">
+              <option value="league">A league</option>
+              <option value="team">One team</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="et-region">Region</label>
+            <select id="et-region">
+              <option value="">Drawn</option>
+              <option value="europe">Europe</option>
+              <option value="americas">Americas</option>
+              <option value="asia">Asia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="et-country">Country</label>
+            <input type="text" id="et-country" maxlength="2" placeholder="Not given" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="et-language">Words in</label>
+            <select id="et-language">
+              <option value="">Drawn</option>
+              <option value="en">English</option>
+              <option value="la">Latin</option>
+              <option value="pt">Portuguese</option>
+              <option value="es">Spanish</option>
+              <option value="ja">Japanese (romaji)</option>
+              <option value="ru">Russian (Latin script)</option>
+              <option value="pl">Polish</option>
+              <option value="zh">Chinese (pinyin)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="et-jokes">Joke names</label>
+            <select id="et-jokes">
+              <option value="yes">At the tier's share</option>
+              <option value="no">Left out</option>
+            </select>
+          </div>
+          <div class="field" data-et="league">
+            <label for="et-count">Teams</label>
+            <input type="number" id="et-count" min="2" max="64" value="16">
+          </div>
+          <div class="field" data-et="league">
+            <label for="et-academies">Academies</label>
+            <select id="et-academies">
+              <option value="0">None</option>
+              <option value="25">A quarter of the teams</option>
+              <option value="50">Half of the teams</option>
+            </select>
+          </div>
+          <div class="field" data-et="team" style="display: none">
+            <label for="et-tier">Tier</label>
+            <select id="et-tier">
+              <option value="elite">Elite (top 30)</option>
+              <option value="pro">Pro (31 to 100)</option>
+              <option value="challenger" selected>Challenger (101 to 250)</option>
+              <option value="amateur">Amateur</option>
+            </select>
+          </div>
+          <div class="field" data-et="team" style="display: none">
+            <label for="et-shape">Shape</label>
+            <select id="et-shape">
+              <option value="">Drawn</option>
+              <option value="word">A word</option>
+              <option value="compound">Two words</option>
+              <option value="coined">A coined word</option>
+              <option value="acronym">An acronym</option>
+              <option value="alphanumeric">Letters and digits</option>
+              <option value="latin">Latin</option>
+              <option value="the_group">The …</option>
+              <option value="heritage">A people or a myth</option>
+              <option value="local">A local word</option>
+              <option value="sponsor">A sponsor's brand</option>
+              <option value="club">A sports club's section</option>
+              <option value="phrase">A phrase</option>
+              <option value="joke">A joke</option>
+            </select>
+          </div>
+          <div class="field" data-et="team" style="display: none">
+            <label for="et-division">Roster</label>
+            <select id="et-division">
+              <option value="">Main team</option>
+              <option value="academy">Academy</option>
+              <option value="female">Women's team</option>
+              <option value="former">Former roster</option>
+            </select>
+          </div>
+          <div class="field" data-et="team" style="display: none">
+            <label for="et-parent">Of the team</label>
+            <input type="text" id="et-parent" maxlength="40" placeholder="Drawn" autocomplete="off" spellcheck="false">
+          </div>
+          <button class="btn" id="et-generate" disabled>Generate</button>
+        </div>
+        <div class="controls">
+          <div class="field">
+            <label for="et-name">Check a name a player typed</label>
+            <input type="text" id="et-name" maxlength="60" placeholder="Natus Vincere" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="et-tag-length">Tag letters</label>
+            <select id="et-tag-length">
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <button class="btn" id="et-check" disabled>Check</button>
+        </div>
+        <p class="note">A country sets the region by Valve's rule (an African country plays in Asia) and the local words. A league's teams are listed elite first, then its academies, each a tier below its parent. A roster of a team you name keeps your team's tag with the roster's mark; a real team's name is refused as a parent. A narrow request that cannot fill a league is reported as an error.</p>
+        <div id="et-output">
+          <div class="output empty">Waiting for module to load…</div>
+        </div>
+        <div class="status" id="et-status" role="status" aria-live="polite">Loading WebAssembly…</div>
+      </div>
+
       <!-- ─── Vehicle Generator ─── -->
       <div class="demo-card" id="vehiclegen-card">
         <h2>vehicle-generator</h2>
@@ -2901,6 +3029,7 @@
 <script src="propertygen_demo.js"></script>
 <script src="companygen_demo.js"></script>
 <script src="petgen_demo.js"></script>
+<script src="esportsgen_demo.js"></script>
 <script src="birthgen_demo.js"></script>
 <script src="biodatagen_demo.js"></script>
 <script src="interestgen_demo.js"></script>
@@ -3648,6 +3777,67 @@
       html += petEvidence(p.country_code, p.evidence, data.evidence);
       byId('pe-output').innerHTML = html;
       return 'Generated a ' + species.toLowerCase() + ' in ' + p.country_code + '.';
+    });
+  });
+
+  // ─── Esports Team Name Generator ───
+  let etMod = null;
+  loadDemo('et', () => createEsportsgenModule(), mod => mod.init(), mod => {
+    etMod = mod;
+    byId('et-check').disabled = false;
+  }, 'shapes, words, tag rules and real names loaded.');
+  // A league or one team: each shows its own inputs.
+  byId('et-mode').addEventListener('change', () => {
+    const mode = byId('et-mode').value;
+    document.querySelectorAll('#esportsgen-card [data-et]').forEach(field => {
+      field.style.display = field.dataset.et === mode ? '' : 'none';
+    });
+  });
+  const ET_WORDS = { en: 'English', la: 'Latin', pt: 'Portuguese', es: 'Spanish', ja: 'Japanese', ru: 'Russian', pl: 'Polish',
+    zh: 'Chinese' };
+  const ET_DIVISIONS = { main: 'Main team', academy: 'Academy', female: 'Women’s team', former: 'Former roster' };
+  const etWords = key => key.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+  const etTeam = t => t.short_name + (t.parent ? ' (' + ET_DIVISIONS[t.division].toLowerCase() + ' of ' + t.parent + ')' : '');
+
+  byId('et-generate').addEventListener('click', () => {
+    if (!etMod) return;
+    runDemo('et', () => {
+      const country = byId('et-country').value.trim().toUpperCase(), region = byId('et-region').value;
+      const language = byId('et-language').value, jokes = byId('et-jokes').value === 'yes';
+      if (byId('et-mode').value === 'team') {
+        const t = parseResult(etMod.generateTeam(country, region, language, jokes, byId('et-tier').value,
+          byId('et-shape').value, byId('et-division').value, byId('et-parent').value.trim()));
+        byId('et-output').innerHTML = fieldTable('Fictional team · [' + t.tag + '] ' + t.short_name, [
+          ['Short name', t.short_name], ['Full name', t.full_name], ['Tag', t.tag], ['Shape', etWords(t.shape)],
+          ['Region', etWords(t.region)], ['Words in', ET_WORDS[t.language] || t.language], ['Tier', etWords(t.tier)],
+          ['Roster', ET_DIVISIONS[t.division] + (t.parent ? ' of ' + t.parent : '')],
+          ['Evidence', 'shape ' + t.evidence.shape + ', words ' + t.evidence.words + ', full name ' + t.evidence.full_name
+            + ', tag ' + t.evidence.tag],
+          ['Seed (hex)', t.signature.seed]]);
+        return 'Generated [' + t.tag + '] ' + t.short_name + '.';
+      }
+      const teams = parseResult(etMod.generateLeague(country, region, language, jokes, byId('et-count').value,
+        byId('et-academies').value)).teams;
+      let html = comparisonTable('Fictional league · ' + teams.length + ' teams',
+        ['#', 'Tag', 'Team', 'Full name', 'Tier', 'Region', 'Shape', 'Words in'],
+        teams.map((t, i) => [i + 1, t.tag, etTeam(t), t.full_name, etWords(t.tier), etWords(t.region), etWords(t.shape),
+          ET_WORDS[t.language] || t.language]));
+      html += '<p class="note">Each team replays on its own from its seed and request; the first is ' + esc(teams[0].signature.seed) + '.</p>';
+      byId('et-output').innerHTML = html;
+      return 'Generated a league of ' + teams.length + ' teams.';
+    });
+  });
+  byId('et-check').addEventListener('click', () => {
+    if (!etMod) return;
+    runDemo('et', () => {
+      const name = byId('et-name').value.trim();
+      if (!name) throw new Error('Type a name to check.');
+      const c = parseResult(etMod.checkName(name, byId('et-tag-length').value));
+      byId('et-output').innerHTML = fieldTable('Name check · ' + c.name, [
+        ['Real', c.real ? 'Yes: a real team, sponsor or bookmaker, or one letter from one; the library never gives it'
+          : 'Not on the list (a list is never complete)'],
+        ['Tag', c.tag]]);
+      return c.real ? c.name + ' is refused as real.' : c.name + ' is not on the list of real names.';
     });
   });
 

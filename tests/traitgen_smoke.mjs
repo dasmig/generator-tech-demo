@@ -395,6 +395,45 @@ try {
   assert.ok(await evaluate("byId('pe-dwelling').closest('.field').style.display === '' && byId('pe-species').closest('.field').style.display === 'none'"));
   assert.ok(await evaluate("byId('petgen-card').textContent.includes('may belong to a real animal')"));
 
+  // esports-team-name-generator: a league has no two names or tags alike and is in tier order, a seed replays, forced
+  // inputs are honoured, a real name is refused, and the card renders a league, a team and a name check.
+  const esports = (method, args) => evaluate(`JSON.parse(etMod.${method}(...${JSON.stringify(args)}))`);
+  const leagueArgs = ['', '', '', true, '16', '25', '2a'];
+  const league = (await esports('generateLeagueSeeded', leagueArgs)).teams;
+  const leagueMains = league.filter(team => team.division === 'main');
+  assert.deepEqual([league.length, leagueMains.length], [20, 16], 'Sixteen teams and four academies');
+  assert.equal(new Set(leagueMains.map(team => team.tag.toUpperCase())).size, 16, 'No two tags alike');
+  assert.equal(new Set(leagueMains.map(team => team.short_name.toLowerCase())).size, 16, 'No two names alike');
+  const tierOrder = leagueMains.map(team => ['elite', 'pro', 'challenger', 'amateur'].indexOf(team.tier));
+  assert.deepEqual(tierOrder, [...tierOrder].sort((x, y) => x - y), 'Elite first');
+  assert.ok(league.slice(16).every(team => team.division === 'academy' && leagueMains.some(main => main.short_name === team.parent)));
+  assert.equal(JSON.stringify((await esports('generateLeagueSeeded', leagueArgs)).teams), JSON.stringify(league), 'A seed replays');
+  assert.ok((await esports('generateLeagueSeeded', ['BR', '', '', false, '8', '0', '1'])).teams
+    .every(team => team.region === 'americas' && team.shape !== 'joke'), 'A country sets the region; jokes left out');
+  const forced = await esports('generateTeamSeeded', ['', 'asia', 'ja', true, 'elite', 'local', '', '', '3']);
+  assert.deepEqual([forced.region, forced.language, forced.tier, forced.shape, forced.evidence.shape],
+    ['asia', 'ja', 'elite', 'local', 'request']);
+  const kestrel = await esports('generateTeamSeeded', ['', '', '', true, '', '', 'academy', 'Kestrel', '3']);
+  assert.deepEqual([kestrel.division, kestrel.parent], ['academy', 'Kestrel']);
+  assert.equal((await esports('checkName', ['Natus Vincere', '3'])).real, true, 'A real team is refused');
+  const wolves = await esports('checkName', ['Iron Wolves', '2']);
+  assert.deepEqual([wolves.real, wolves.tag], [false, 'IW']);
+  for (const [method, args] of [['generateTeam', ['XX', '', '', true, '', '', '', '']],
+    ['generateLeague', ['', 'mars', '', true, '16', '0']], ['generateLeague', ['', '', '', true, '1', '0']],
+    ['generateTeam', ['', '', '', true, '', '', '', 'Kestrel']],
+    ['generateTeam', ['', '', '', true, '', '', 'academy', 'Natus Vincere']], ['checkName', ['!!', '3']]])
+    assert.ok((await esports(method, args)).error, `${method} ${JSON.stringify(args)} reports an error`);
+  await evaluate("byId('et-region').value = 'europe'; byId('et-academies').value = '25'; byId('et-generate').click()");
+  await waitFor(() => evaluate("byId('et-output').textContent.includes('Fictional league')"), 'league table');
+  assert.equal(await evaluate("document.querySelectorAll('#et-output tbody tr').length"), 20);
+  await evaluate("byId('et-mode').value = 'team'; byId('et-mode').dispatchEvent(new Event('change')); byId('et-shape').value = 'acronym'; byId('et-generate').click()");
+  await waitFor(() => evaluate("byId('et-output').textContent.includes('Fictional team')"), 'team table');
+  assert.ok(await evaluate("byId('et-output').textContent.includes('Acronym') && byId('et-tier').closest('.field').style.display === '' && byId('et-count').closest('.field').style.display === 'none'"));
+  await evaluate("byId('et-name').value = 'NAVI'; byId('et-check').click()");
+  await waitFor(() => evaluate("byId('et-output').textContent.includes('Name check')"), 'name check');
+  assert.ok(await evaluate("byId('et-output').textContent.includes('Yes: a real team')"));
+  assert.ok(await evaluate("byId('esportsgen-card').textContent.includes('a list is never complete')"));
+
   // vehicle-generator: the lists are the library's, seeds replay its known answers, VINs carry valid check digits,
   // regions are honoured and safe gives unheld WMIs.
   const vehicle = (method, args) => evaluate(`JSON.parse(vhMod.${method}(...${JSON.stringify(args)}))`);

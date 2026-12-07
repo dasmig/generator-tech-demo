@@ -36,6 +36,7 @@ set(FINANCE_GEN_DIR "${CMAKE_SOURCE_DIR}/../finance-generator" CACHE PATH "Path 
 set(PROPERTY_GEN_DIR "${CMAKE_SOURCE_DIR}/../property-generator" CACHE PATH "Path to property-generator repo")
 set(COMPANY_GEN_DIR "${CMAKE_SOURCE_DIR}/../company-generator" CACHE PATH "Path to company-generator repo")
 set(PET_GEN_DIR "${CMAKE_SOURCE_DIR}/../pet-generator" CACHE PATH "Path to pet-generator repo")
+set(ESPORTS_GEN_DIR "${CMAKE_SOURCE_DIR}/../esports-team-name-generator" CACHE PATH "Path to esports-team-name-generator repo")
 
 # ── Wasm modules ──
 #
@@ -208,6 +209,20 @@ target_link_options(petgen_demo PRIVATE
   -sEXPORTED_RUNTIME_METHODS=['UTF8ToString','stringToUTF8']
   -sMODULARIZE=1
   -sEXPORT_NAME=createPetgenModule
+  -sENVIRONMENT=web
+)
+
+# esports-team-name-generator demo
+add_executable(esportsgen_demo src/esportsgen_demo.cpp)
+target_include_directories(esportsgen_demo PRIVATE "${ESPORTS_GEN_DIR}")
+target_compile_definitions(esportsgen_demo PRIVATE DASMIG_ESPORTS_TEAM_NAME_EMBED)
+target_link_options(esportsgen_demo PRIVATE
+  --bind
+  -sWASM=1
+  -sALLOW_MEMORY_GROWTH=1
+  -sEXPORTED_RUNTIME_METHODS=['UTF8ToString','stringToUTF8']
+  -sMODULARIZE=1
+  -sEXPORT_NAME=createEsportsgenModule
   -sENVIRONMENT=web
 )
 
